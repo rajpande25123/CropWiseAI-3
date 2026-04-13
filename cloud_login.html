@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CloudWatch Login</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        .cloud-watcher-card {
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-radius: 20px;
+            padding: 3rem 2rem;
+            width: 100%;
+            max-width: 450px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2rem;
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.3);
+            z-index: 10;
+            position: relative;
+        }
+
+        .cartoon-container {
+            position: relative;
+            width: 280px;
+            height: 160px;
+            border-radius: 12px;
+            /* Remove overflow:hidden so the cloud shape isn't clipped into a rectangle */
+            background: transparent;
+        }
+
+        .cartoon-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            /* Dissolves the white JPEG background against the dark card */
+            mix-blend-mode: multiply;
+            border-radius: 12px;
+        }
+
+        .eye {
+            position: absolute;
+            top: 60px;
+            width: 28px;
+            height: 40px;
+            border-radius: 50% / 60%;
+            background-color: white;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            padding-bottom: 4px;
+            overflow: hidden;
+            transition: all 0.15s ease;
+        }
+
+        .eye.left-eye {
+            left: 80px;
+        }
+
+        .eye.right-eye {
+            left: 150px;
+        }
+
+        .pupil {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background-color: black;
+            transition: transform 0.1s ease;
+            transform-origin: center;
+        }
+
+        /* React State Classes translated */
+        .eye.typing {
+            height: 4px !important;
+            border-radius: 2px !important;
+            background-color: black !important;
+            padding: 0;
+            align-items: center;
+        }
+
+        .eye.typing .pupil {
+            display: none;
+        }
+
+        .eye.blinking {
+            height: 6px !important;
+            border-radius: 2px !important;
+        }
+
+        /* Form mapping */
+        .cw-form {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+    </style>
+</head>
+
+<body class="app-body">
+    <!-- Re-use the brand background aesthetic natively -->
+    <div class="glow-container">
+        <div class="glow-layer">
+            <div class="glow-ellipse-1"></div>
+            <div class="glow-ellipse-2"></div>
+        </div>
+    </div>
+
+    <div class="auth-wrapper">
+        <h1 class="glitch-title wave-text">CloudWatch Area</h1>
+
+        <div class="cloud-watcher-card">
+            <!-- Cartoon Face Engine -->
+            <div class="cartoon-container">
+                <img src="https://pub-940ccf6255b54fa799a9b01050e6c227.r2.dev/cloud.jpg" alt="Cloud Watcher">
+                <div class="eye left-eye">
+                    <div class="pupil"></div>
+                </div>
+                <div class="eye right-eye">
+                    <div class="pupil"></div>
+                </div>
+            </div>
+
+            <!-- Authentic Form -->
+            <form class="cw-form" action="/home" method="GET">
+                <div class="input-group">
+                    <input type="text" id="cw-name" required placeholder=" ">
+                    <label for="cw-name" class="wave-text">Name</label>
+                </div>
+                <div class="input-group">
+                    <input type="email" id="cw-email" required placeholder=" ">
+                    <label for="cw-email" class="wave-text">Email</label>
+                </div>
+                <div class="input-group">
+                    <input type="text" id="cw-user" required placeholder=" ">
+                    <label for="cw-user" class="wave-text">Username</label>
+                </div>
+                <div class="input-group">
+                    <!-- Typing watcher triggered uniquely here -->
+                    <input type="password" id="cw-pass" required placeholder=" ">
+                    <label for="cw-pass" class="wave-text">Password</label>
+                </div>
+                <button type="submit" class="neon-btn large-btn wave-text">Submit</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Core App Logic injection -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const passwordInput = document.getElementById('cw-pass');
+            const eyes = document.querySelectorAll('.eye');
+            const pupils = document.querySelectorAll('.pupil');
+
+            let isTyping = false;
+
+            // Password Closed-Eye State Mapping
+            passwordInput.addEventListener('focus', () => {
+                isTyping = true;
+                eyes.forEach(eye => eye.classList.add('typing'));
+            });
+
+            passwordInput.addEventListener('blur', () => {
+                isTyping = false;
+                eyes.forEach(eye => eye.classList.remove('typing'));
+            });
+
+            // Smooth Multi-Directional View Tracking
+            document.addEventListener('mousemove', (e) => {
+                if (isTyping) return;
+
+                // Track viewport percentages
+                const offsetX = ((e.clientX / window.innerWidth) - 0.5) * 40;
+                const offsetY = ((e.clientY / window.innerHeight) - 0.5) * 20;
+
+                // Limit bounded lookup height so pupils don't detach
+                const clampedY = Math.min(Math.max(offsetY, -15), 5);
+
+                pupils.forEach(pupil => {
+                    pupil.style.transform = `translate(${offsetX}px, ${clampedY}px)`;
+                });
+            });
+
+            // Blinking Loop Mechanics
+            setInterval(() => {
+                if (isTyping) return;
+
+                eyes.forEach(eye => eye.classList.add('blinking'));
+                setTimeout(() => {
+                    eyes.forEach(eye => eye.classList.remove('blinking'));
+                }, 200); // 200ms blink duration
+            }, 3000);
+        });
+    </script>
+</body>
+
+</html>

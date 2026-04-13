@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Account – CropWise AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: #09090b;
+      color: #fafafa;
+    }
+
+    /* ── Left panel ── */
+    .left-panel {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: linear-gradient(135deg, #064e3b 0%, #065f46 50%, #047857 100%);
+      padding: 48px;
+      overflow: hidden;
+      color: #fff;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 17px;
+      font-weight: 600;
+      position: relative;
+      z-index: 10;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+    }
+
+    .left-content {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex: 1;
+      padding: 40px 0;
+    }
+
+    .left-tagline h2 {
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1.25;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    .left-tagline p {
+      font-size: 15px;
+      color: rgba(255, 255, 255, 0.65);
+      text-align: center;
+      max-width: 340px;
+      line-height: 1.6;
+    }
+
+    /* floating feature pills */
+    .pills {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 40px;
+      width: 100%;
+      max-width: 360px;
+    }
+
+    .pill {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 14px;
+      padding: 14px 18px;
+      font-size: 14px;
+      font-weight: 500;
+      animation: floatIn 0.5s ease both;
+    }
+
+    .pill:nth-child(2) {
+      animation-delay: 0.1s;
+    }
+
+    .pill:nth-child(3) {
+      animation-delay: 0.2s;
+    }
+
+    @keyframes floatIn {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .pill-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .pill-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .pill-text span {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.55);
+      font-weight: 400;
+    }
+
+    .left-footer {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      gap: 32px;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    .left-footer a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .left-footer a:hover {
+      color: #fff;
+    }
+
+    /* blobs */
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(60px);
+      pointer-events: none;
+    }
+
+    .blob-1 {
+      width: 260px;
+      height: 260px;
+      background: rgba(255, 255, 255, 0.07);
+      top: 15%;
+      right: 10%;
+    }
+
+    .blob-2 {
+      width: 380px;
+      height: 380px;
+      background: rgba(255, 255, 255, 0.04);
+      bottom: 15%;
+      left: 5%;
+    }
+
+    /* ── Right panel ── */
+    .right-panel {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px;
+      background: #09090b;
+      overflow-y: auto;
+    }
+
+    .form-card {
+      width: 100%;
+      max-width: 420px;
+    }
+
+    .form-header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .form-header h1 {
+      font-size: 26px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: #fafafa;
+    }
+
+    .form-header p {
+      font-size: 14px;
+      color: #71717a;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-bottom: 16px;
+    }
+
+    label {
+      font-size: 14px;
+      font-weight: 500;
+      color: #d4d4d8;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"] {
+      height: 48px;
+      padding: 0 16px;
+      border-radius: 10px;
+      border: 1px solid #27272a;
+      background: #18181b;
+      color: #fafafa;
+      font-size: 15px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input:focus {
+      border-color: #10b981;
+    }
+
+    .password-wrap {
+      position: relative;
+    }
+
+    .password-wrap input {
+      width: 100%;
+      padding-right: 44px;
+    }
+
+    .toggle-pw {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #71717a;
+      display: flex;
+      align-items: center;
+      transition: color 0.2s;
+    }
+
+    .toggle-pw:hover {
+      color: #fafafa;
+    }
+
+    /* strength bar */
+    .strength-wrap {
+      margin-top: 6px;
+      display: none;
+    }
+
+    .strength-wrap.show {
+      display: block;
+    }
+
+    .strength-bar {
+      height: 4px;
+      border-radius: 99px;
+      background: #27272a;
+      overflow: hidden;
+    }
+
+    .strength-fill {
+      height: 100%;
+      border-radius: 99px;
+      width: 0;
+      transition: width 0.3s, background 0.3s;
+    }
+
+    .strength-label {
+      font-size: 11px;
+      color: #71717a;
+      margin-top: 4px;
+    }
+
+    .error-box {
+      padding: 12px 14px;
+      font-size: 13px;
+      color: #f87171;
+      background: rgba(239, 68, 68, 0.08);
+      border: 1px solid rgba(239, 68, 68, 0.2);
+      border-radius: 8px;
+      margin-bottom: 14px;
+      display: none;
+    }
+
+    .success-box {
+      padding: 12px 14px;
+      font-size: 13px;
+      color: #34d399;
+      background: rgba(52, 211, 153, 0.08);
+      border: 1px solid rgba(52, 211, 153, 0.2);
+      border-radius: 8px;
+      margin-bottom: 14px;
+      display: none;
+    }
+
+    .btn-primary {
+      width: 100%;
+      height: 48px;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      font-family: inherit;
+      background: #059669;
+      color: #fff;
+      transition: background 0.2s;
+    }
+
+    .btn-primary:hover {
+      background: #047857;
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 18px 0;
+      color: #3f3f46;
+      font-size: 13px;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: #27272a;
+    }
+
+    .login-link {
+      text-align: center;
+      font-size: 14px;
+      color: #71717a;
+      margin-top: 20px;
+    }
+
+    .login-link a {
+      color: #10b981;
+      font-weight: 500;
+      text-decoration: none;
+    }
+
+    .login-link a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 768px) {
+      body {
+        grid-template-columns: 1fr;
+      }
+
+      .left-panel {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ── LEFT PANEL ── -->
+  <div class="left-panel">
+    <div class="brand">
+      <div class="brand-icon">✦</div>
+      <span>CropWise AI</span>
+    </div>
+
+    <div class="left-content">
+      <div class="left-tagline">
+        <h2>Smart Farming<br>Starts Here 🌱</h2>
+        <p>Join thousands of farmers using AI-powered crop recommendations to maximize yield and sustainability.</p>
+      </div>
+
+      <div class="pills">
+        <div class="pill">
+          <div class="pill-icon">🌾</div>
+          <div class="pill-text">
+            AI Crop Recommendations
+            <span>Based on soil & weather data</span>
+          </div>
+        </div>
+        <div class="pill">
+          <div class="pill-icon">📊</div>
+          <div class="pill-text">
+            Real-time Analytics
+            <span>Track your farm's performance</span>
+          </div>
+        </div>
+        <div class="pill">
+          <div class="pill-icon">🔒</div>
+          <div class="pill-text">
+            Secure & Private
+            <span>Your data stays yours</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="left-footer">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+      <a href="#">Contact</a>
+    </div>
+
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+  </div>
+
+  <!-- ── RIGHT PANEL ── -->
+  <div class="right-panel">
+    <div class="form-card">
+      <div class="form-header">
+        <h1>Create your account</h1>
+        <p>Start your smart farming journey today</p>
+      </div>
+
+      <form id="signup-form">
+        <div class="field">
+          <label for="fullname">Full Name</label>
+          <input id="fullname" type="text" placeholder="John Doe" autocomplete="off" required />
+        </div>
+
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" type="email" placeholder="you@example.com" autocomplete="off" required />
+        </div>
+
+        <div class="field">
+          <label for="password">Password</label>
+          <div class="password-wrap">
+            <input id="password" type="password" placeholder="Min. 6 characters" required />
+            <button type="button" class="toggle-pw" id="toggle-pw" aria-label="Toggle password">
+              <svg id="icon-eye" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+              <svg id="icon-eyeoff" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                style="display:none">
+                <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24" />
+                <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68" />
+                <path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61" />
+                <line x1="2" y1="2" x2="22" y2="22" />
+              </svg>
+            </button>
+          </div>
+          <div class="strength-wrap" id="strength-wrap">
+            <div class="strength-bar">
+              <div class="strength-fill" id="strength-fill"></div>
+            </div>
+            <div class="strength-label" id="strength-label"></div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="confirm">Confirm Password</label>
+          <div class="password-wrap">
+            <input id="confirm" type="password" placeholder="Re-enter password" required />
+          </div>
+        </div>
+
+        <div class="error-box" id="error-box"></div>
+        <div class="success-box" id="success-box"></div>
+
+        <button type="submit" class="btn-primary" id="submit-btn">Create Account</button>
+      </form>
+
+      <div class="divider">or</div>
+
+      <div class="login-link">
+        Already have an account? <a href="/">Log in</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const pwInput = document.getElementById('password');
+      const confirmInput = document.getElementById('confirm');
+      const toggleBtn = document.getElementById('toggle-pw');
+      const iconEye = document.getElementById('icon-eye');
+      const iconEyeOff = document.getElementById('icon-eyeoff');
+      const strengthWrap = document.getElementById('strength-wrap');
+      const strengthFill = document.getElementById('strength-fill');
+      const strengthLbl = document.getElementById('strength-label');
+      const errorBox = document.getElementById('error-box');
+      const successBox = document.getElementById('success-box');
+      const submitBtn = document.getElementById('submit-btn');
+      const form = document.getElementById('signup-form');
+
+      /* ── Toggle password visibility ── */
+      toggleBtn.addEventListener('click', () => {
+        const show = pwInput.type === 'password';
+        pwInput.type = show ? 'text' : 'password';
+        iconEye.style.display = show ? 'none' : 'block';
+        iconEyeOff.style.display = show ? 'block' : 'none';
+      });
+
+      /* ── Password strength ── */
+      pwInput.addEventListener('input', () => {
+        const val = pwInput.value;
+        if (!val) { strengthWrap.classList.remove('show'); return; }
+        strengthWrap.classList.add('show');
+
+        let score = 0;
+        if (val.length >= 6) score++;
+        if (val.length >= 10) score++;
+        if (/[A-Z]/.test(val)) score++;
+        if (/[0-9]/.test(val)) score++;
+        if (/[^A-Za-z0-9]/.test(val)) score++;
+
+        const levels = [
+          { w: '20%', bg: '#ef4444', label: 'Very weak' },
+          { w: '40%', bg: '#f97316', label: 'Weak' },
+          { w: '60%', bg: '#eab308', label: 'Fair' },
+          { w: '80%', bg: '#22c55e', label: 'Good' },
+          { w: '100%', bg: '#10b981', label: 'Strong 💪' },
+        ];
+        const lvl = levels[Math.min(score - 1, 4)] || levels[0];
+        strengthFill.style.width = lvl.w;
+        strengthFill.style.background = lvl.bg;
+        strengthLbl.textContent = lvl.label;
+      });
+
+      /* ── Form submit ── */
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        errorBox.style.display = 'none';
+        successBox.style.display = 'none';
+
+        const name = document.getElementById('fullname').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const pass = pwInput.value;
+        const confirm = confirmInput.value;
+
+        if (pass.length < 6) {
+          errorBox.textContent = 'Password must be at least 6 characters.';
+          errorBox.style.display = 'block';
+          return;
+        }
+        if (pass !== confirm) {
+          errorBox.textContent = 'Passwords do not match.';
+          errorBox.style.display = 'block';
+          return;
+        }
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Creating account...';
+
+        try {
+          const res = await fetch('/api/signup', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ name, email, password: pass })
+          });
+          const data = await res.json();
+          if (data.success) {
+            successBox.textContent = data.message + ' Redirecting to login...';
+            successBox.style.display = 'block';
+            setTimeout(() => { window.location.href = '/'; }, 2000);
+          } else {
+            errorBox.textContent = data.message;
+            errorBox.style.display = 'block';
+          }
+        } catch (err) {
+          errorBox.textContent = 'An error occurred. Please try again.';
+          errorBox.style.display = 'block';
+        }
+
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Create Account';
+      });
+    })();
+  </script>
+</body>
+
+</html>

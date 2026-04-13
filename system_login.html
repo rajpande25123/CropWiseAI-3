@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>System Login – CropWise AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: #09090b;
+      color: #fafafa;
+    }
+
+    /* ── Left panel ── */
+    .left-panel {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: linear-gradient(135deg, #064e3b 0%, #065f46 50%, #047857 100%);
+      padding: 48px;
+      overflow: hidden;
+      color: #fff;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 17px;
+      font-weight: 600;
+      position: relative;
+      z-index: 10;
+    }
+    .brand-icon {
+      width: 34px; height: 34px;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(4px);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px;
+    }
+
+    .characters-wrapper {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      height: 440px;
+    }
+
+    #scene {
+      position: relative;
+      width: 550px;
+      height: 400px;
+    }
+
+    .char {
+      position: absolute;
+      bottom: 0;
+      border-radius: 10px 10px 0 0;
+      transition: height 0.7s ease, transform 0.7s ease;
+      transform-origin: bottom center;
+    }
+
+    /* Green */
+    #char-purple {
+      left: 70px; width: 180px; height: 400px;
+      background: #10b981;
+      border-radius: 10px 10px 0 0;
+      z-index: 1;
+    }
+
+    /* Black */
+    #char-black {
+      left: 240px; width: 120px; height: 310px;
+      background: #2D2D2D;
+      border-radius: 8px 8px 0 0;
+      z-index: 2;
+    }
+
+    /* Orange semicircle */
+    #char-orange {
+      left: 0; width: 240px; height: 200px;
+      background: #FF9B6B;
+      border-radius: 120px 120px 0 0;
+      z-index: 3;
+    }
+
+    /* Yellow capsule */
+    #char-yellow {
+      left: 310px; width: 140px; height: 230px;
+      background: #E8D754;
+      border-radius: 70px 70px 0 0;
+      z-index: 4;
+    }
+
+    .eyes {
+      position: absolute;
+      display: flex;
+      transition: left 0.15s ease-out, top 0.15s ease-out;
+    }
+    .eyes.slow { transition: left 0.7s ease, top 0.7s ease; }
+
+    .eyeball {
+      border-radius: 50%;
+      background: white;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+      transition: height 0.15s ease;
+    }
+
+    .pupil {
+      border-radius: 50%;
+      background: #2D2D2D;
+      transition: transform 0.1s ease-out;
+    }
+
+    /* mouth */
+    .mouth-line {
+      position: absolute;
+      height: 4px;
+      background: #2D2D2D;
+      border-radius: 99px;
+      width: 80px;
+      transition: left 0.15s ease-out, top 0.15s ease-out;
+    }
+
+    .left-footer {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      gap: 32px;
+      font-size: 13px;
+      color: rgba(255,255,255,0.55);
+    }
+    .left-footer a { color: inherit; text-decoration: none; }
+    .left-footer a:hover { color: #fff; }
+
+    /* decorative blobs */
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(60px);
+      pointer-events: none;
+    }
+    .blob-1 { width: 260px; height: 260px; background: rgba(255,255,255,0.08); top: 20%; right: 15%; }
+    .blob-2 { width: 380px; height: 380px; background: rgba(255,255,255,0.04); bottom: 20%; left: 8%; }
+
+    /* ── Right panel ── */
+    .right-panel {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px;
+      background: #09090b;
+    }
+
+    .form-card {
+      width: 100%;
+      max-width: 420px;
+    }
+
+    .form-header {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+    .form-header h1 {
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: #fafafa;
+    }
+    .form-header p { font-size: 14px; color: #71717a; }
+
+    .field { display: flex; flex-direction: column; gap: 7px; margin-bottom: 18px; }
+    label { font-size: 14px; font-weight: 500; color: #d4d4d8; }
+
+    input[type="email"],
+    input[type="password"],
+    input[type="text"] {
+      height: 48px;
+      padding: 0 16px;
+      border-radius: 10px;
+      border: 1px solid #27272a;
+      background: #18181b;
+      color: #fafafa;
+      font-size: 15px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    input:focus { border-color: #10b981; }
+
+    .password-wrap { position: relative; }
+    .password-wrap input { width: 100%; padding-right: 44px; }
+    .toggle-pw {
+      position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+      background: none; border: none; cursor: pointer;
+      color: #71717a; font-size: 18px; display: flex; align-items: center;
+      transition: color 0.2s;
+    }
+    .toggle-pw:hover { color: #fafafa; }
+
+    .row-between {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 18px;
+    }
+    .remember { display: flex; align-items: center; gap: 8px; font-size: 14px; color: #a1a1aa; cursor: pointer; }
+    input[type="checkbox"] {
+      width: 16px; height: 16px; accent-color: #10b981; cursor: pointer;
+    }
+    .forgot { font-size: 14px; color: #10b981; font-weight: 500; text-decoration: none; }
+    .forgot:hover { text-decoration: underline; }
+
+    .error-box {
+      padding: 12px 14px;
+      font-size: 13px;
+      color: #f87171;
+      background: rgba(239,68,68,0.08);
+      border: 1px solid rgba(239,68,68,0.2);
+      border-radius: 8px;
+      margin-bottom: 16px;
+      display: none;
+    }
+
+    .btn-primary, .btn-outline {
+      width: 100%; height: 48px; border-radius: 10px;
+      font-size: 15px; font-weight: 500; cursor: pointer;
+      border: none; font-family: inherit;
+      transition: opacity 0.2s, background 0.2s;
+    }
+    .btn-primary {
+      background: #059669; color: #fff; margin-bottom: 12px;
+    }
+    .btn-primary:hover { background: #047857; }
+    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid #27272a;
+      color: #fafafa;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .btn-outline:hover { background: #18181b; }
+
+    .signup-link {
+      text-align: center; font-size: 14px; color: #71717a; margin-top: 28px;
+    }
+    .signup-link a { color: #10b981; font-weight: 500; text-decoration: none; }
+    .signup-link a:hover { text-decoration: underline; }
+
+    .divider {
+      display: flex; align-items: center; gap: 12px;
+      margin: 16px 0; color: #3f3f46; font-size: 13px;
+    }
+    .divider::before, .divider::after {
+      content: ''; flex: 1; height: 1px; background: #27272a;
+    }
+
+    .btn-create {
+      display: block; width: 100%; height: 48px; border-radius: 10px;
+      font-size: 15px; font-weight: 600; cursor: pointer;
+      border: 2px solid #10b981; background: transparent;
+      color: #10b981; font-family: inherit;
+      transition: background 0.2s, color 0.2s;
+      text-decoration: none; line-height: 44px; text-align: center;
+      margin-top: 10px;
+    }
+    .btn-create:hover { background: #10b981; color: #fff; }
+
+    /* Responsive: hide left panel on small screens */
+    @media (max-width: 768px) {
+      body { grid-template-columns: 1fr; }
+      .left-panel { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── LEFT PANEL ── -->
+  <div class="left-panel">
+    <div class="brand">
+      <div class="brand-icon">✦</div>
+      <span>CropWise AI</span>
+    </div>
+
+    <div class="characters-wrapper">
+      <div id="scene">
+        <!-- Purple -->
+        <div class="char" id="char-purple">
+          <div class="eyes slow" id="eyes-purple">
+            <div class="eyeball" id="eye-p1" style="width:18px;height:18px;margin-right:32px;">
+              <div class="pupil" style="width:7px;height:7px;" id="pupil-p1"></div>
+            </div>
+            <div class="eyeball" id="eye-p2" style="width:18px;height:18px;">
+              <div class="pupil" style="width:7px;height:7px;" id="pupil-p2"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Black -->
+        <div class="char" id="char-black">
+          <div class="eyes slow" id="eyes-black">
+            <div class="eyeball" id="eye-b1" style="width:16px;height:16px;margin-right:24px;">
+              <div class="pupil" style="width:6px;height:6px;" id="pupil-b1"></div>
+            </div>
+            <div class="eyeball" id="eye-b2" style="width:16px;height:16px;">
+              <div class="pupil" style="width:6px;height:6px;" id="pupil-b2"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Orange -->
+        <div class="char" id="char-orange">
+          <div class="eyes" id="eyes-orange">
+            <div class="pupil" id="pupil-o1" style="width:12px;height:12px;margin-right:32px;"></div>
+            <div class="pupil" id="pupil-o2" style="width:12px;height:12px;"></div>
+          </div>
+        </div>
+
+        <!-- Yellow -->
+        <div class="char" id="char-yellow">
+          <div class="eyes" id="eyes-yellow">
+            <div class="pupil" id="pupil-y1" style="width:12px;height:12px;margin-right:24px;"></div>
+            <div class="pupil" id="pupil-y2" style="width:12px;height:12px;"></div>
+          </div>
+          <div class="mouth-line" id="mouth-yellow"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="left-footer">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+      <a href="#">Contact</a>
+    </div>
+
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+  </div>
+
+  <!-- ── RIGHT PANEL ── -->
+  <div class="right-panel">
+    <div class="form-card">
+      <div class="form-header">
+        <h1>Welcome back!</h1>
+        <p>Please enter your details</p>
+      </div>
+
+      <form id="login-form">
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" type="email" placeholder="anna@gmail.com" autocomplete="off" required />
+        </div>
+
+        <div class="field">
+          <label for="password">Password</label>
+          <div class="password-wrap">
+            <input id="password" type="password" placeholder="••••••••" required />
+            <button type="button" class="toggle-pw" id="toggle-pw" aria-label="Toggle password">
+              <!-- eye icon -->
+              <svg id="icon-eye" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+              <svg id="icon-eyeoff" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none">
+                <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/>
+                <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/>
+                <path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/>
+                <line x1="2" y1="2" x2="22" y2="22"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="row-between">
+          <label class="remember">
+            <input type="checkbox" id="remember" />
+            Remember for 30 days
+          </label>
+          <a href="#" class="forgot">Forgot password?</a>
+        </div>
+
+        <div class="error-box" id="error-box"></div>
+
+        <button type="submit" class="btn-primary" id="submit-btn">Log in</button>
+      </form>
+
+      <button class="btn-outline" type="button">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect width="20" height="16" x="2" y="4" rx="2"/>
+          <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+        </svg>
+        Log in with Google
+      </button>
+
+      <div class="divider">or</div>
+
+      <a href="/system-signup" class="btn-create">✦ Create Account</a>
+
+      <div class="signup-link">
+        Already have an account? <a href="/">Log in</a>
+      </div>
+    </div>
+  </div>
+
+<script>
+(function () {
+  /* ─── State ─── */
+  let mouseX = 0, mouseY = 0;
+  let isTyping = false;
+  let showPassword = false;
+  let passwordVal = '';
+  let isPurpleBlinking = false, isBlackBlinking = false;
+  let isLookingAtEachOther = false;
+  let lookTimer = null;
+
+  /* ─── Elements ─── */
+  const charPurple = document.getElementById('char-purple');
+  const charBlack  = document.getElementById('char-black');
+  const charOrange = document.getElementById('char-orange');
+  const charYellow = document.getElementById('char-yellow');
+
+  const eyesPurple = document.getElementById('eyes-purple');
+  const eyesBlack  = document.getElementById('eyes-black');
+  const eyesOrange = document.getElementById('eyes-orange');
+  const eyesYellow = document.getElementById('eyes-yellow');
+  const mouthYellow = document.getElementById('mouth-yellow');
+
+  const eyeP1 = document.getElementById('eye-p1');
+  const eyeP2 = document.getElementById('eye-p2');
+  const eyeB1 = document.getElementById('eye-b1');
+  const eyeB2 = document.getElementById('eye-b2');
+
+  const pupilP1 = document.getElementById('pupil-p1');
+  const pupilP2 = document.getElementById('pupil-p2');
+  const pupilB1 = document.getElementById('pupil-b1');
+  const pupilB2 = document.getElementById('pupil-b2');
+  const pupilO1 = document.getElementById('pupil-o1');
+  const pupilO2 = document.getElementById('pupil-o2');
+  const pupilY1 = document.getElementById('pupil-y1');
+  const pupilY2 = document.getElementById('pupil-y2');
+
+  const emailInput    = document.getElementById('email');
+  const passwordInput = document.getElementById('password');
+  const togglePwBtn   = document.getElementById('toggle-pw');
+  const iconEye       = document.getElementById('icon-eye');
+  const iconEyeOff    = document.getElementById('icon-eyeoff');
+  const loginForm     = document.getElementById('login-form');
+  const submitBtn     = document.getElementById('submit-btn');
+  const errorBox      = document.getElementById('error-box');
+
+  /* ─── Mouse tracking ─── */
+  window.addEventListener('mousemove', e => { mouseX = e.clientX; mouseY = e.clientY; });
+
+  /* ─── Helper: get centre of an element ─── */
+  function centre(el) {
+    const r = el.getBoundingClientRect();
+    return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+  }
+
+  /* ─── Helper: clamp ─── */
+  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+
+  /* ─── Compute skew / face offset for full-body characters ─── */
+  function bodyOffset(el) {
+    const c = centre(el);
+    const dx = mouseX - c.x, dy = mouseY - c.y;
+    const faceX = clamp(dx / 20, -15, 15);
+    const faceY = clamp(dy / 30, -10, 10);
+    const bodySkew = clamp(-dx / 120, -6, 6);
+    return { faceX, faceY, bodySkew };
+  }
+
+  /* ─── Constrained pupil position ─── */
+  function pupilPos(el, maxDist) {
+    const c = centre(el);
+    const dx = mouseX - c.x, dy = mouseY - c.y;
+    const dist = Math.min(Math.hypot(dx, dy), maxDist);
+    const angle = Math.atan2(dy, dx);
+    return { x: Math.cos(angle) * dist, y: Math.sin(angle) * dist };
+  }
+
+  /* ─── Blink helpers ─── */
+  function scheduleBlink(setter, getFlag) {
+    const delay = Math.random() * 4000 + 3000;
+    setTimeout(() => {
+      setter(true);
+      setTimeout(() => { setter(false); scheduleBlink(setter, getFlag); }, 150);
+    }, delay);
+  }
+  scheduleBlink(v => { isPurpleBlinking = v; }, () => isPurpleBlinking);
+  scheduleBlink(v => { isBlackBlinking = v; }, () => isBlackBlinking);
+
+  /* ─── Blink visuals ─── */
+  function applyBlink(eye1, eye2, blinking, size) {
+    [eye1, eye2].forEach(e => {
+      e.style.height = blinking ? '2px' : `${size}px`;
+    });
+  }
+
+  /* ─── Main animation loop ─── */
+  function animate() {
+    requestAnimationFrame(animate);
+
+    const hiding = passwordVal.length > 0 && !showPassword;
+    const visible = passwordVal.length > 0 && showPassword;
+
+    /* ── Purple ── */
+    const pp = bodyOffset(charPurple);
+    charPurple.style.height = (isTyping || hiding) ? '440px' : '400px';
+
+    if (hiding) {
+      charPurple.style.transform = `skewX(${pp.bodySkew - 12}deg) translateX(40px)`;
+      // peek over top: eyes high up
+      eyesPurple.style.left = '20px';
+      eyesPurple.style.top = '10px';
+    } else if (visible) {
+      charPurple.style.transform = `skewX(0deg)`;
+      // peek from side - look down-right
+      eyesPurple.style.left = '20px';
+      eyesPurple.style.top = '35px';
+      [pupilP1, pupilP2].forEach(p => { p.style.transform = 'translate(4px, 5px)'; });
+    } else if (isLookingAtEachOther) {
+      charPurple.style.transform = `skewX(${pp.bodySkew}deg)`;
+      eyesPurple.style.left = '55px';
+      eyesPurple.style.top = '65px';
+      [pupilP1, pupilP2].forEach(p => { p.style.transform = 'translate(3px, 4px)'; });
+    } else {
+      charPurple.style.transform = `skewX(${pp.bodySkew}deg)`;
+      eyesPurple.style.left = `${45 + pp.faceX}px`;
+      eyesPurple.style.top  = `${40 + pp.faceY}px`;
+      // mouse-tracked pupils for purple
+      const pPos = pupilPos(eyeP1, 5);
+      [pupilP1, pupilP2].forEach(p => { p.style.transform = `translate(${pPos.x}px,${pPos.y}px)`; });
+    }
+    applyBlink(eyeP1, eyeP2, isPurpleBlinking, 18);
+
+    /* ── Black ── */
+    const bp = bodyOffset(charBlack);
+    if (visible) {
+      charBlack.style.transform = `skewX(0deg)`;
+      eyesBlack.style.left = '10px';
+      eyesBlack.style.top  = '28px';
+      [pupilB1, pupilB2].forEach(p => { p.style.transform = 'translate(-4px,-4px)'; });
+    } else if (isLookingAtEachOther) {
+      charBlack.style.transform = `skewX(${bp.bodySkew * 1.5 + 10}deg) translateX(20px)`;
+      eyesBlack.style.left = '32px';
+      eyesBlack.style.top  = '12px';
+      [pupilB1, pupilB2].forEach(p => { p.style.transform = 'translate(0px,-4px)'; });
+    } else if (isTyping || hiding) {
+      charBlack.style.transform = `skewX(${bp.bodySkew * 1.5}deg)`;
+      eyesBlack.style.left = `${26 + bp.faceX}px`;
+      eyesBlack.style.top  = `${32 + bp.faceY}px`;
+      const bPos = pupilPos(eyeB1, 4);
+      [pupilB1, pupilB2].forEach(p => { p.style.transform = `translate(${bPos.x}px,${bPos.y}px)`; });
+    } else {
+      charBlack.style.transform = `skewX(${bp.bodySkew}deg)`;
+      eyesBlack.style.left = `${26 + bp.faceX}px`;
+      eyesBlack.style.top  = `${32 + bp.faceY}px`;
+      const bPos = pupilPos(eyeB1, 4);
+      [pupilB1, pupilB2].forEach(p => { p.style.transform = `translate(${bPos.x}px,${bPos.y}px)`; });
+    }
+    applyBlink(eyeB1, eyeB2, isBlackBlinking, 16);
+
+    /* ── Orange ── */
+    const op = bodyOffset(charOrange);
+    if (visible) {
+      charOrange.style.transform = `skewX(0deg)`;
+      eyesOrange.style.left = '50px'; eyesOrange.style.top = '85px';
+      [pupilO1, pupilO2].forEach(p => { p.style.transform = 'translate(-5px,-4px)'; });
+    } else {
+      charOrange.style.transform = `skewX(${op.bodySkew}deg)`;
+      eyesOrange.style.left = `${82 + op.faceX}px`;
+      eyesOrange.style.top  = `${90 + op.faceY}px`;
+      const oPos = pupilPos(pupilO1, 5);
+      [pupilO1, pupilO2].forEach(p => { p.style.transform = `translate(${oPos.x}px,${oPos.y}px)`; });
+    }
+
+    /* ── Yellow ── */
+    const yp = bodyOffset(charYellow);
+    if (visible) {
+      charYellow.style.transform = `skewX(0deg)`;
+      eyesYellow.style.left = '20px'; eyesYellow.style.top = '35px';
+      mouthYellow.style.left = '10px'; mouthYellow.style.top = '88px';
+      [pupilY1, pupilY2].forEach(p => { p.style.transform = 'translate(-5px,-4px)'; });
+    } else {
+      charYellow.style.transform = `skewX(${yp.bodySkew}deg)`;
+      eyesYellow.style.left = `${52 + yp.faceX}px`;
+      eyesYellow.style.top  = `${40 + yp.faceY}px`;
+      mouthYellow.style.left = `${40 + yp.faceX}px`;
+      mouthYellow.style.top  = `${88 + yp.faceY}px`;
+      const yPos = pupilPos(pupilY1, 5);
+      [pupilY1, pupilY2].forEach(p => { p.style.transform = `translate(${yPos.x}px,${yPos.y}px)`; });
+    }
+  }
+  animate();
+
+  /* ─── Input events ─── */
+  emailInput.addEventListener('focus',  () => triggerLookAtEachOther());
+  emailInput.addEventListener('blur',   () => { isTyping = false; });
+  passwordInput.addEventListener('input', e => { passwordVal = e.target.value; triggerLookAtEachOther(); });
+
+  function triggerLookAtEachOther() {
+    isTyping = true;
+    isLookingAtEachOther = true;
+    clearTimeout(lookTimer);
+    lookTimer = setTimeout(() => { isLookingAtEachOther = false; isTyping = (document.activeElement === emailInput || document.activeElement === passwordInput); }, 800);
+  }
+
+  /* ─── Toggle password ─── */
+  togglePwBtn.addEventListener('click', () => {
+    showPassword = !showPassword;
+    passwordInput.type = showPassword ? 'text' : 'password';
+    iconEye.style.display    = showPassword ? 'none' : 'block';
+    iconEyeOff.style.display = showPassword ? 'block' : 'none';
+  });
+
+  /* ─── Form submit ─── */
+  loginForm.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    errorBox.style.display = 'none';
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Signing in...';
+
+    const email = emailInput.value.trim();
+    const pass  = passwordInput.value;
+
+    try {
+      const res = await fetch('/api/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password: pass })
+      });
+      const data = await res.json();
+      if (data.success) {
+        window.location.href = data.redirect || '/home';
+      } else {
+        errorBox.textContent = data.message || 'Invalid email or password. Please try again.';
+        errorBox.style.display = 'block';
+      }
+    } catch (err) {
+      errorBox.textContent = 'An error occurred. Please try again.';
+      errorBox.style.display = 'block';
+    }
+
+    submitBtn.disabled = false;
+    submitBtn.textContent = 'Log in';
+  });
+})();
+</script>
+</body>
+</html>

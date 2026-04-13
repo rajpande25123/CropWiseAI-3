@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CropWiseAI - Login</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="app-body">
+    <!-- SVG Filter for Gooey Effect -->
+    <svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+        <defs>
+            <filter id="goo">
+                <feGaussianBlur in="SourceGraphic" stdDeviation="10" result="blur" />
+                <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 18 -8" result="goo" />
+                <feBlend in="SourceGraphic" in2="goo" />
+            </filter>
+        </defs>
+    </svg>
+
+    <!-- Interactive Liquid Background System -->
+    <div class="background">
+        <div class="gradient-layer">
+            <div class="blob blob-1"></div>
+            <div class="blob blob-2"></div>
+            <div class="blob blob-3"></div>
+            <div class="blob blob-4"></div>
+            <div class="blob blob-5"></div>
+            <div class="interactive-layer"></div>
+        </div>
+    </div>
+
+    <div class="auth-wrapper">
+        <div class="glitch-title">CropWise AI</div>
+
+        <div class="glass-card">
+        <div class="toggle-container">
+            <a href="/" class="toggle-btn active">Login</a>
+            <a href="/signup" class="toggle-btn inactive">Signup</a>
+        </div>
+
+        <!-- The Cloud Watcher Face Component -->
+        <div class="cartoon-container">
+            <img src="https://pub-940ccf6255b54fa799a9b01050e6c227.r2.dev/cloud.jpg" alt="Cloud Watcher">
+            <div class="eye left-eye"><div class="pupil"></div></div>
+            <div class="eye right-eye"><div class="pupil"></div></div>
+        </div>
+        
+        <h2>Welcome Back</h2>
+        <p class="subtitle">Enter your credentials to access the AI portal</p>
+        
+        <form action="/home" method="GET" class="auth-form" onsubmit="return validateAuth(this)">
+            <div class="input-group">
+                <input type="text" id="username" name="username" required autocomplete="off">
+                <label for="username">Username or Email</label>
+            </div>
+            <div class="input-group">
+                <input type="password" id="password" name="password" required autocomplete="off">
+                <label for="password">Password</label>
+            </div>
+            <button type="submit" class="neon-btn">
+                <span>Login</span>
+                <div class="hover-effect"></div>
+            </button>
+        </form>
+    </div>
+    </div>
+    
+    <canvas id="treeCanvas"></canvas>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

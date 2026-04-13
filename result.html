@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CropWiseAI - Results</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="app-body min-h-screen">
+    <!-- Background -->
+    <div style="position: fixed; inset: 0; z-index: -1; background-color: #030303;"></div>
+
+    <nav class="navbar">
+        <div class="logo">CropWise AI</div>
+        <div class="nav-links">
+            <a href="/home" class="nav-link">New Prediction</a>
+            <a href="/" class="logout-btn">Logout</a>
+        </div>
+    </nav>
+
+    <div class="result-container">
+        <!-- Optimized clean text for crop -->
+        <div class="result-header" style="text-align: center; margin-bottom: 2rem;">
+            <h2 style="color: rgba(255,255,255,0.7); font-weight: normal;">Recommended Crop</h2>
+            <h1 class="crop-name" style="font-size: 4rem; font-weight: 700; background: linear-gradient(to right, #10b981, #34d399); -webkit-background-clip: text; color: transparent;">{{ crop }}</h1>
+            <p style="color: rgba(255,255,255,0.5);">Our ML model confidently suggests this crop for maximum yield based on your conditions.</p>
+        </div>
+
+        <h3 class="section-title wave-text">Complete Farming Plan</h3>
+        
+        <style>
+          .plan-grid {
+              display: grid;
+              grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+              gap: 1.5rem;
+              margin-bottom: 3rem;
+          }
+          
+          .gradient-card {
+              position: relative; display: flex; flex-direction: column; justify-content: space-between;
+              height: 100%; width: 100%; overflow: hidden; border-radius: 1rem; padding: 2rem;
+              box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05); transition: all 0.3s ease; transform-origin: center;
+          }
+          .gradient-card:hover { transform: scale(1.03) translateY(-4px); box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1); }
+          
+          /* Gradients mapping */
+          .gradient-orange { background: linear-gradient(to bottom right, #ffedd5, #fde68a80); }
+          .gradient-gray { background: linear-gradient(to bottom right, #f1f5f9, #e2e8f080); }
+          .gradient-purple { background: linear-gradient(to bottom right, #f3e8ff, #c7d2fe80); }
+          .gradient-green { background: linear-gradient(to bottom right, #d1fae5, #99f6e480); }
+          
+          .card-bg-icon {
+              position: absolute; right: -5%; bottom: -5%; font-size: 8rem; line-height: 1;
+              opacity: 0.15; pointer-events: none; transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+              filter: grayscale(100%);
+          }
+          .gradient-card:hover .card-bg-icon { transform: scale(1.1) rotate(6deg); filter: grayscale(0%); opacity: 0.3; }
+          
+          .card-content { position: relative; z-index: 10; display: flex; flex-direction: column; height: 100%; }
+          .card-badge {
+              margin-bottom: 1rem; display: inline-flex; align-items: center; gap: 0.5rem; border-radius: 9999px;
+              background: rgba(255, 255, 255, 0.6); padding: 0.25rem 0.75rem; font-size: 0.875rem;
+              font-weight: 500; color: #1f2937; backdrop-filter: blur(4px); width: fit-content;
+          }
+          .badge-dot { height: 0.5rem; width: 0.5rem; border-radius: 9999px; }
+          .card-text { flex-grow: 1; }
+          .card-title { font-size: 1.5rem; font-weight: 700; color: #0f172a; margin-bottom: 0.5rem; }
+          .card-desc { color: rgba(15, 23, 42, 0.7); max-width: 20rem; line-height: 1.5; font-size: 0.95rem; }
+          .card-cta {
+              margin-top: 1.5rem; display: inline-flex; align-items: center; gap: 0.5rem;
+              font-size: 0.875rem; font-weight: 600; color: #0f172a; text-decoration: none; width: fit-content;
+          }
+          .card-cta:hover .cta-arrow { transform: translateX(4px); }
+          .cta-arrow { transition: transform 0.3s ease; }
+        </style>
+
+        <div class="plan-grid">
+            <!-- 1. Crop Overview -->
+            <div class="gradient-card gradient-green scroll-animate">
+                <div class="card-bg-icon">🌱</div>
+                <div class="card-content">
+                    <div class="card-badge"><span class="badge-dot" style="background-color: #10b981;"></span>Phase 1</div>
+                    <div class="card-text">
+                        <h3 class="card-title">Crop Overview</h3>
+                        <p class="card-desc"><strong>{{ crop }}</strong> requires specific attention to soil micronutrients and timely harvesting. It adapts well to the pH and temperature parameters you provided.</p>
+                    </div>
+                    <a href="#" class="card-cta">View Details <svg class="cta-arrow" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
+                </div>
+            </div>
+            
+            <!-- 2. Soil Preparation -->
+            <div class="gradient-card gradient-orange scroll-animate delay-1">
+                <div class="card-bg-icon">🚜</div>
+                <div class="card-content">
+                    <div class="card-badge"><span class="badge-dot" style="background-color: #f97316;"></span>Phase 2</div>
+                    <div class="card-text">
+                        <h3 class="card-title">Soil Preparation</h3>
+                        <p class="card-desc">Plough the field 2-3 times to achieve fine tilth. Ensure proper drainage to avoid waterlogging before sowing. Add organic compost if available.</p>
+                    </div>
+                    <a href="#" class="card-cta">View Details <svg class="cta-arrow" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
+                </div>
+            </div>
+            
+            <!-- 3. Seed Selection -->
+            <div class="gradient-card gradient-purple scroll-animate delay-2">
+                <div class="card-bg-icon">🌾</div>
+                <div class="card-content">
+                    <div class="card-badge"><span class="badge-dot" style="background-color: #8b5cf6;"></span>Phase 3</div>
+                    <div class="card-text">
+                        <h3 class="card-title">Seed Selection</h3>
+                        <p class="card-desc">Use high-yield, disease-resistant variety seeds certified by local agricultural boards. Treat seeds with fungicides before planting.</p>
+                    </div>
+                    <a href="#" class="card-cta">View Details <svg class="cta-arrow" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
+                </div>
+            </div>
+            
+            <!-- 4. Fertilizer Plan -->
+            <div class="gradient-card gradient-gray scroll-animate delay-3">
+                <div class="card-bg-icon">🧪</div>
+                <div class="card-content">
+                    <div class="card-badge"><span class="badge-dot" style="background-color: #64748b;"></span>Phase 4</div>
+                    <div class="card-text">
+                        <h3 class="card-title">Fertilizer Plan</h3>
+                        <p class="card-desc">Apply basal dose of standard NPK as per soil test. Top-dress with Nitrogen during vegetative and flowering stages for optimum growth.</p>
+                    </div>
+                    <a href="#" class="card-cta">View Details <svg class="cta-arrow" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
+                </div>
+            </div>
+            
+            <!-- 5. Irrigation Plan -->
+            <div class="gradient-card gradient-green scroll-animate delay-4">
+                <div class="card-bg-icon">💧</div>
+                <div class="card-content">
+                    <div class="card-badge"><span class="badge-dot" style="background-color: #10b981;"></span>Phase 5</div>
+                    <div class="card-text">
+                        <h3 class="card-title">Irrigation Plan</h3>
+                        <p class="card-desc">Maintain consistent moisture. Critical stages are flowering and grain/fruit development. Avoid moisture stress or excessive flooding.</p>
+                    </div>
+                    <a href="#" class="card-cta">View Details <svg class="cta-arrow" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
+                </div>
+            </div>
+            
+            <!-- 6. Pest Control -->
+            <div class="gradient-card gradient-orange scroll-animate delay-5">
+                <div class="card-bg-icon">🐛</div>
+                <div class="card-content">
+                    <div class="card-badge"><span class="badge-dot" style="background-color: #f97316;"></span>Phase 6</div>
+                    <div class="card-text">
+                        <h3 class="card-title">Pest Control</h3>
+                        <p class="card-desc">Monitor weekly for pests. Use neem-based organic repellents, transitioning to targeted chemical sprays only if economic threshold is crossed.</p>
+                    </div>
+                    <a href="#" class="card-cta">View Details <svg class="cta-arrow" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
+                </div>
+            </div>
+            
+            <!-- 7. Harvest Timeline -->
+            <div class="gradient-card gradient-purple scroll-animate delay-6">
+                <div class="card-bg-icon">⏱️</div>
+                <div class="card-content">
+                    <div class="card-badge"><span class="badge-dot" style="background-color: #8b5cf6;"></span>Phase 7</div>
+                    <div class="card-text">
+                        <h3 class="card-title">Harvest Timeline</h3>
+                        <p class="card-desc">Harvest when grains/fruits reach physiological maturity. Timely harvesting minimizes post-harvest loss and improves shelf-life.</p>
+                    </div>
+                    <a href="#" class="card-cta">View Details <svg class="cta-arrow" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
+                </div>
+            </div>
+            
+            <!-- 8. Profit Tips -->
+            <div class="gradient-card gradient-gray scroll-animate delay-7">
+                <div class="card-bg-icon">💰</div>
+                <div class="card-content">
+                    <div class="card-badge"><span class="badge-dot" style="background-color: #64748b;"></span>Phase 8</div>
+                    <div class="card-text">
+                        <h3 class="card-title">Profit Tips</h3>
+                        <p class="card-desc">Ensure proper post-harvest drying and storage. Check e-NAM or local market yards for the best MSP or direct buyer rates to maximize profit.</p>
+                    </div>
+                    <a href="#" class="card-cta">View Details <svg class="cta-arrow" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="action-buttons">
+            <a href="/home" class="neon-btn secondary">Recalculate</a>
+            <button class="neon-btn" onclick="window.print()">Print Plan</button>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
